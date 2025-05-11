@@ -1,0 +1,6 @@
+{
+  "SolutionName": "InventoryManager",
+  "CodeRootPath": "D:\\Projects\\InventoryManager\\src",
+  "ChromaCollection": "InventoryManagerDB",
+  "EmbedApiUrl": "http://localhost:8001/embed"
+}

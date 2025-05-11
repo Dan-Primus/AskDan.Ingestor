@@ -1,0 +1,29 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Solution Configurations";
+}
+
+<h1>Solution Configurations</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Solution Name</th>
+            <th>Code Path</th>
+            <th>Chroma Collection</th>
+            <th>Embedding Endpoint</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var config in Model.Configs)
+    {
+        <tr>
+            <td>@config.SolutionName</td>
+            <td>@config.CodeRootPath</td>
+            <td>@config.ChromaCollection</td>
+            <td>@config.EmbedApiUrl</td>
+        </tr>
+    }
+    </tbody>
+</table>

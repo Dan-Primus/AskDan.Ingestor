@@ -1,0 +1,6 @@
+{
+  "SolutionName": "CustomerPortal",
+  "CodeRootPath": "D:\\Projects\\CustomerPortal\\src",
+  "ChromaCollection": "CustomerPortal_KB",
+  "EmbedApiUrl": "http://localhost:8001/embed"
+}
