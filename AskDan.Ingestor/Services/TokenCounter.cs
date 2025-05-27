@@ -13,6 +13,11 @@ public class TokenCounter
         _httpClient = new HttpClient { BaseAddress = new Uri(baseUrl) };
     }
 
+    public TokenCounter(HttpClient httpClient)
+    {
+        _httpClient = httpClient;
+    }
+
     public async Task<int> GetTokenCountAsync(string text)
     {
         try

@@ -1,0 +1,6 @@
+{
+  "SolutionName": "AI-Chat",
+  "CodeRootPath": "D:\\repos\\AI-Chat",
+  "ChromaCollection": "AI-ChatDB",
+  "EmbedApiUrl": "http://localhost:8001/embed"
+}

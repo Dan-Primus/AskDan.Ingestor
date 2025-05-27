@@ -1,6 +1,6 @@
 {
-  "SolutionName": "InventoryManager",
-  "CodeRootPath": "D:\\Projects\\InventoryManager\\src",
-  "ChromaCollection": "InventoryManagerDB",
+  "SolutionName": "HelpAI",
+  "CodeRootPath": "D:\\repos\\HelpAI",
+  "ChromaCollection": "HelpAIDB",
   "EmbedApiUrl": "http://localhost:8001/embed"
 }

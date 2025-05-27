@@ -46,14 +46,20 @@ namespace AskDan.Tests
             var html = @"<div><h1>Hello</h1></div><section><p>Ask Dan is awesome!</p></section>";
             var filePath = CreateTempHtmlFile(html);
 
+            var directoryPath = Path.GetDirectoryName(filePath);
+            if (directoryPath == null)
+            {
+                throw new InvalidOperationException("Failed to determine the directory path for the temporary file.");
+            }
+
             var chunker = new ChunkerService(CreateLogger(), CreateOptions());
-            var chunks = await chunker.ChunkHtmlFilesAsync(Path.GetDirectoryName(filePath));
+            var chunks = await chunker.ChunkHtmlFilesAsync(directoryPath);
 
             Assert.NotEmpty(chunks);
             Assert.All(chunks, c => Assert.Equal("html", c.Metadata["ChunkType"]));
             Assert.Contains(chunks, c => c.Text.Contains("<h1>Hello</h1>"));
 
-            Directory.Delete(Path.GetDirectoryName(filePath), true);
+            Directory.Delete(directoryPath, true);
         }
 
         [Fact]
@@ -61,12 +67,18 @@ namespace AskDan.Tests
         {
             var filePath = CreateTempHtmlFile("");
 
+            var directoryPath = Path.GetDirectoryName(filePath);
+            if (directoryPath == null)
+            {
+                throw new InvalidOperationException("Failed to determine the directory path for the temporary file.");
+            }
+
             var chunker = new ChunkerService(CreateLogger(), CreateOptions());
-            var chunks = await chunker.ChunkHtmlFilesAsync(Path.GetDirectoryName(filePath));
+            var chunks = await chunker.ChunkHtmlFilesAsync(directoryPath);
 
             Assert.Empty(chunks);
 
-            Directory.Delete(Path.GetDirectoryName(filePath), true);
+            Directory.Delete(directoryPath, true);
         }
 
         [Fact]
@@ -77,16 +89,22 @@ namespace AskDan.Tests
             var html = $"<div>{longContent}</div>";
             var filePath = CreateTempHtmlFile(html);
 
+            var directoryPath = Path.GetDirectoryName(filePath);
+            if (directoryPath == null)
+            {
+                throw new InvalidOperationException("Failed to determine the directory path for the temporary file.");
+            }
+
             var chunker = new ChunkerService(CreateLogger(), CreateOptions());
-            var chunks = await chunker.ChunkHtmlFilesAsync(Path.GetDirectoryName(filePath));
+            var chunks = await chunker.ChunkHtmlFilesAsync(directoryPath);
 
             var divChunks = chunks.Where(c => c.Text.Contains("<p>This is a long paragraph.</p>")).ToList();
 
             Assert.True(divChunks.Count > 1);
             Assert.All(divChunks, c => Assert.Equal("html", c.Metadata["ChunkType"]));
-            Assert.All(divChunks, c => Assert.True(int.Parse(c.Metadata["TokenCount"]) <= 480));
+            Assert.All(divChunks, c => Assert.True(int.Parse((string)c.Metadata["TokenCount"]) <= 480));
 
-            Directory.Delete(Path.GetDirectoryName(filePath), true);
+            Directory.Delete(directoryPath, true);
         }
 
         [Fact]
@@ -95,14 +113,20 @@ namespace AskDan.Tests
             var cshtml = @"<div>@model MyModel <h1>@Model.Title</h1></div>";
             var filePath = CreateTempHtmlFile(cshtml, ".cshtml");
 
+            var directoryPath = Path.GetDirectoryName(filePath);
+            if (directoryPath == null)
+            {
+                throw new InvalidOperationException("Failed to determine the directory path for the temporary file.");
+            }
+
             var chunker = new ChunkerService(CreateLogger(), CreateOptions());
-            var chunks = await chunker.ChunkHtmlFilesAsync(Path.GetDirectoryName(filePath));
+            var chunks = await chunker.ChunkHtmlFilesAsync(directoryPath);
 
             Assert.NotEmpty(chunks);
             Assert.All(chunks, c => Assert.Equal("html", c.Metadata["ChunkType"]));
             Assert.Contains(chunks, c => c.Text.Contains("@model"));
 
-            Directory.Delete(Path.GetDirectoryName(filePath), true);
+            Directory.Delete(directoryPath, true);
         }
     }
 

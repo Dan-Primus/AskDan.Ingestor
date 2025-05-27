@@ -12,7 +12,7 @@ namespace AskDan.Ingestor.Services
             _httpClient = httpClient;
         }
 
-        public async Task<float[]> EmbedTextAsync(string text)
+        public async Task<float[]?> EmbedTextAsync(string text)
         {
             var response = await _httpClient.PostAsJsonAsync("/embed", new { text });
             response.EnsureSuccessStatusCode();

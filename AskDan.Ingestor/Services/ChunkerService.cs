@@ -51,7 +51,7 @@ namespace AskDan.Ingestor.Services
                     {
                         Id = $"{Path.GetFileNameWithoutExtension(file)}_{className}",
                         Text = classText,
-                        Metadata = new Dictionary<string, string>
+                        Metadata = new Dictionary<string, object>
                         {
                             ["File"] = file,
                             ["ChunkType"] = "class",
@@ -77,7 +77,7 @@ namespace AskDan.Ingestor.Services
                             {
                                 Id = $"{Path.GetFileNameWithoutExtension(file)}_{className}_{methodName}",
                                 Text = methodText,
-                                Metadata = new Dictionary<string, string>
+                                Metadata = new Dictionary<string, object >
                                 {
                                     ["File"] = file,
                                     ["ChunkType"] = "method",
@@ -101,7 +101,7 @@ namespace AskDan.Ingestor.Services
                                 {
                                     Id = $"{Path.GetFileNameWithoutExtension(file)}_{className}_{methodName}_{i + 1}",
                                     Text = split,
-                                    Metadata = new Dictionary<string, string>
+                                    Metadata = new Dictionary<string, object >
                                     {
                                         ["File"] = file,
                                         ["ChunkType"] = "method",
@@ -144,7 +144,7 @@ namespace AskDan.Ingestor.Services
                     {
                         Id = $"{Path.GetFileNameWithoutExtension(file)}",
                         Text = text,
-                        Metadata = new Dictionary<string, string>
+                        Metadata = new Dictionary<string, object>
                         {
                             ["File"] = file,
                             ["ChunkType"] = "angular",
@@ -166,7 +166,7 @@ namespace AskDan.Ingestor.Services
                         {
                             Id = $"{Path.GetFileNameWithoutExtension(file)}_{i + 1}",
                             Text = splits[i],
-                            Metadata = new Dictionary<string, string>
+                            Metadata = new Dictionary<string, object>
                             {
                                 ["File"] = file,
                                 ["ChunkType"] = "angular",
@@ -236,7 +236,7 @@ namespace AskDan.Ingestor.Services
                     {
                         Id = $"{Path.GetFileNameWithoutExtension(filePath)}_{block.Type}_{block.Name}",
                         Text = block.Code,
-                        Metadata = new Dictionary<string, string>
+                        Metadata = new Dictionary<string, object>
                         {
                             ["File"] = filePath,
                             ["ChunkType"] = $"ts-{block.Type}",
@@ -258,7 +258,7 @@ namespace AskDan.Ingestor.Services
                         {
                             Id = $"{Path.GetFileNameWithoutExtension(filePath)}_{block.Type}_{block.Name}_{i + 1}",
                             Text = splits[i],
-                            Metadata = new Dictionary<string, string>
+                            Metadata = new Dictionary<string, object>
                             {
                                 ["File"] = filePath,
                                 ["ChunkType"] = $"ts-{block.Type}",
@@ -308,7 +308,7 @@ namespace AskDan.Ingestor.Services
                         {
                             Id = $"{Path.GetFileNameWithoutExtension(file)}_html_{sectionIndex}",
                             Text = block,
-                            Metadata = new Dictionary<string, string>
+                            Metadata = new Dictionary<string, object>
                             {
                                 ["File"] = file,
                                 ["ChunkType"] = "html",
@@ -329,7 +329,7 @@ namespace AskDan.Ingestor.Services
                             {
                                 Id = $"{Path.GetFileNameWithoutExtension(file)}_html_{sectionIndex}_{i + 1}",
                                 Text = splits[i],
-                                Metadata = new Dictionary<string, string>
+                                Metadata = new Dictionary<string, object>
                                 {
                                     ["File"] = file,
                                     ["ChunkType"] = "html",
@@ -399,7 +399,7 @@ namespace AskDan.Ingestor.Services
                     {
                         Id = $"{Path.GetFileNameWithoutExtension(filePath)}_{item.Type}_{item.ChunkIndex}",
                         Text = item.Text,
-                        Metadata = new Dictionary<string, string>
+                        Metadata = new Dictionary<string, object>
                         {
                             ["File"] = filePath,
                             ["ChunkType"] = $"doc-{item.Type}",
@@ -439,7 +439,7 @@ namespace AskDan.Ingestor.Services
                     {
                         Id = $"{Path.GetFileNameWithoutExtension(file)}_{className}",
                         Text = snippet,
-                        Metadata = new Dictionary<string, string>
+                        Metadata = new Dictionary<string, object>
                         {
                             ["File"] = file,
                             ["ChunkType"] = "class",

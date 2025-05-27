@@ -25,6 +25,12 @@ builder.Services.AddHostedService<IngestionWorker>();
 builder.Services.AddSingleton<ChunkerService>();
 builder.Services.AddSingleton<FingerprintService>();
 builder.Services.AddSingleton<ChromaSyncService>();
+builder.Services.AddHttpClient<ChromaSyncService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:8001"); // embed server URL
+});
+
+builder.Services.AddSingleton<EmbedderClient>();
 
 // Optional: Add API controllers and Swagger UI
 builder.Services.AddControllers();

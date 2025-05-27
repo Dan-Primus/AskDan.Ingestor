@@ -29,9 +29,15 @@ namespace AskDan.Tests
 
             Assert.NotNull(chunks);
             Assert.True(chunks.Count >= paragraphs.Length); // may split paragraphs
-            Assert.All(chunks, c => Assert.StartsWith("doc-docx", c.Metadata["ChunkType"]));
+            Assert.All(chunks, c => Assert.StartsWith("doc-docx", (string?)c.Metadata["ChunkType"]));
 
-            Directory.Delete(Path.GetDirectoryName(filePath), true);
+
+            var directoryPath = Path.GetDirectoryName(filePath);
+            if (directoryPath != null)
+            {
+                Directory.Delete(directoryPath, true);
+            }
+
         }
 
         private static string CreateSampleDocxFile(string[] paragraphs)

@@ -1,0 +1,6 @@
+{
+  "SolutionName": "AspireApp",
+  "CodeRootPath": "D:\\repos\\AspireApp1",
+  "ChromaCollection": "AspireAppDB",
+  "EmbedApiUrl": "http://localhost:8001/embed"
+}
